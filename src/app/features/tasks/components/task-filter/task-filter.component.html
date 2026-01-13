@@ -1,0 +1,21 @@
+<div class="filters-container">
+  <div class="filters-scroll">
+    <button
+      class="filter-pill"
+      [class.active]="selectedCategory === 'todas'"
+      (click)="selectCategory('todas')"
+    >
+      Todas
+    </button>
+    @for (cat of categories; track cat.id) {
+      <button
+        class="filter-pill"
+        [class.active]="selectedCategory === cat.name"
+        [style.backgroundColor]="selectedCategory === cat.name ? cat.color : ''"
+        (click)="selectCategory(cat.name)"
+      >
+        {{ cat.name | titlecase }}
+      </button>
+    }
+  </div>
+</div>

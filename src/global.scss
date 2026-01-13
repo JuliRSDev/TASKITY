@@ -1,37 +1,227 @@
 /*
  * App Global CSS
  * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
+ * Reglas de estilo que se aplican a toda la aplicación.
  */
 
-/* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+/* Variables y configuraciones globales */
+:root {
+  /* Fuentes del sistema optimizadas */
+  --ion-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  
+  /* Variables de color */
+  --taskify-primary: #4f46e5;
+  --taskify-primary-shade: #4338ca;
+  --taskify-primary-tint: #6366f1;
+  --taskify-secondary: #9333ea;
+  --taskify-success: #10b981;
+  --taskify-danger: #ef4444;
+  --taskify-warning: #f59e0b;
+  --taskify-dark: #1f2937;
+  --taskify-medium: #6b7280;
+  --taskify-light: #f9fafb;
+  
+  /* Variables de interfaz */
+  --taskify-border-radius: 12px;
+  --taskify-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
 
-/* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+/* Personalización de componentes Ionic */
+ion-content {
+  --background: #f9fafb;
+}
 
-/* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+ion-header {
+  ion-toolbar {
+    --background: white;
+    --color: var(--taskify-dark);
+    --border-color: transparent;
+    --padding-top: 0.5rem;
+    --padding-bottom: 0.5rem;
+    --min-height: 56px;
+  }
+  
+  ion-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+}
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* Personalización de alertas */
+ion-alert {
+  --backdrop-opacity: 0.4;
+  
+  .alert-title {
+    font-size: 1.125rem !important;
+    font-weight: 600 !important;
+    color: var(--taskify-dark) !important;
+  }
+  
+  .alert-message {
+    color: var(--taskify-medium) !important;
+    font-size: 0.9375rem !important;
+  }
+  
+  .alert-button {
+    color: var(--taskify-primary) !important;
+    font-weight: 500 !important;
+  }
+  
+  .alert-delete-button {
+    color: var(--taskify-danger) !important;
+  }
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* Alerta centrada */
+.alert-centered {
+  --width: 80%;
+  --max-width: 400px;
+  --min-width: 250px;
+  align-items: center;
+  justify-content: center;
+  
+  .alert-wrapper {
+    margin: 0 auto;
+  }
+}
+
+/* Toast personalizado */
+.success-toast {
+  --background: var(--ion-color-success);
+  color: #f9fafb;
+}
+
+.warning-toast {
+  --background: var(--ion-color-warning);
+}
+
+/* Personalización de modales */
+ion-modal {
+  --backdrop-opacity: 0.4;
+  --width: 90%;
+  --height: auto;
+  --max-width: 400px;
+  --border-radius: 16px;
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  
+  &::part(content) {
+    overflow: visible;
+    position: relative;
+  }
+}
+
+/* Personalización de inputs y selects */
+ion-input, ion-select {
+  --background: white;
+  --padding-start: 1rem;
+  --padding-end: 1rem;
+  --padding-top: 0.75rem;
+  --padding-bottom: 0.75rem;
+  --border-radius: 10px;
+  --border-color: #d1d5db;
+  --border-width: 1px;
+  --border-style: solid;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+ion-button {
+  --border-radius: 10px;
+  --box-shadow: none;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  
+  &.button-solid {
+    --background: var(--taskify-primary);
+    --background-activated: var(--taskify-primary-shade);
+    --background-focused: var(--taskify-primary-shade);
+    --color: white;
+    --padding-top: 1rem;
+    --padding-bottom: 1rem;
+  }
+}
+
+ion-label {
+  font-weight: 500;
+  color: #374151;
+  font-size: 0.9375rem;
+}
+
+/* Clases de utilidad para colores */
+.text-primary { color: var(--taskify-primary); }
+.text-secondary { color: var(--taskify-secondary); }
+.text-success { color: var(--taskify-success); }
+.text-danger { color: var(--taskify-danger); }
+.text-warning { color: var(--taskify-warning); }
+.text-dark { color: var(--taskify-dark); }
+.text-medium { color: var(--taskify-medium); }
+.text-light { color: var(--taskify-light); }
+
+/* Clases de utilidad para texto */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+/* Clases de utilidad para tipografía */
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+.font-normal { font-weight: 400; }
+
+/* Clases de utilidad para bordes y sombras */
+.rounded { border-radius: var(--taskify-border-radius); }
+.shadow { box-shadow: var(--taskify-box-shadow); }
+
+/* Optimizaciones específicas por plataforma */
+.ios {
+  ion-modal {
+    --border-radius: 10px;
+  }
+}
+
+.md {
+  ion-button {
+    --border-radius: 4px;
+  }
+}
+
+/* Mejoras de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mejoras de rendimiento */
+ion-content {
+  will-change: scroll-position;
+}
+
+/* Scrollbars personalizados */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 114, 128, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 114, 128, 0.5);
+}
+
+/* Optimización de tipografía */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

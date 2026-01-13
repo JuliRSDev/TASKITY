@@ -1,0 +1,24 @@
+<div class="category-item" [style.borderLeftColor]="category.color">
+  <div class="category-content">
+    <div class="category-info">
+      <div class="category-color" [style.backgroundColor]="category.color"></div>
+      <div class="category-details">
+        <p class="category-name">{{ category.name | titlecase }}</p>
+        <p class="category-count">
+          {{ taskCount }} tareas
+        </p>
+      </div>
+    </div>
+    <div class="category-actions">
+      <button class="action-button edit" (click)="onEdit()">
+        <ion-icon name="create-outline"></ion-icon>
+      </button>
+      <button
+        class="action-button delete"
+        (click)="onDelete()"
+      >
+        <ion-icon name="trash-outline"></ion-icon>
+      </button>
+    </div>
+  </div>
+</div>

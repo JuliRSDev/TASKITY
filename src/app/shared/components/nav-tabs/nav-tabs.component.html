@@ -1,0 +1,18 @@
+<div class="tabs-container">
+  <button
+    class="tab-button"
+    [class.active]="activeView === 'tasks'"
+    (click)="setView('tasks')"
+  >
+    <ion-icon name="list-outline"></ion-icon>
+    Tareas
+  </button>
+  <button
+    class="tab-button"
+    [class.active]="activeView === 'categories'"
+    (click)="setView('categories')"
+  >
+    <ion-icon name="folder-outline"></ion-icon>
+    Categorías
+  </button>
+</div>

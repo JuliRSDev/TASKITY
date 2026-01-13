@@ -1,0 +1,28 @@
+<div class="header-container">
+  <div class="header-top">
+    <h1 class="app-title">Taskify</h1>
+    <button
+      class="refresh-button"
+      (click)="onRefresh()"
+      [disabled]="isRefreshing"
+    >
+      <ion-icon
+        name="refresh-outline"
+        [class.refreshing]="isRefreshing"
+      ></ion-icon>
+    </button>
+  </div>
+  <p class="app-subtitle">Organiza tu día de manera inteligente</p>
+  <div class="progress-container">
+    <div class="progress-header">
+      <span class="progress-label">Progreso del día</span>
+      <span class="progress-percentage">{{ progressPercentage }}%</span>
+    </div>
+    <div class="progress-bar-container">
+      <div
+        class="progress-bar"
+        [style.width]="progressPercentage + '%'"
+      ></div>
+    </div>
+  </div>
+</div>

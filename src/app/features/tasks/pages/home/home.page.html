@@ -1,0 +1,104 @@
+<ion-content>
+  <!-- Header -->
+  <app-header
+    [progressPercentage]="getProgressPercentage()"
+    (refreshConfig)="refreshRemoteConfig()"
+  ></app-header>
+
+  <!-- Navigation Tabs -->
+  <app-nav-tabs
+    [activeView]="view"
+    (viewChange)="setView($event)"
+  ></app-nav-tabs>
+
+  <!-- Tasks View -->
+  @if (view === 'tasks') {
+    <!-- Filter Pills -->
+    <app-task-filter
+      [categories]="categories"
+      [selectedCategory]="selectedCategory"
+      (categoryChange)="setSelectedCategory($event)"
+    ></app-task-filter>
+
+    <!-- Tasks List -->
+    <div class="tasks-container">
+      @if (filteredTasks.length === 0) {
+        <app-empty-state
+          icon="list-outline"
+          title="No hay tareas aquí"
+          subtitle="¡Crea una para empezar!"
+        ></app-empty-state>
+      } @else { @for (task of filteredTasks; track task.id) {
+        <app-task-item
+          [task]="task"
+          [categoryColor]="getCategoryColor(task.category)"
+          (toggleComplete)="toggleTask($event)"
+          (editTask)="startEditTask($event)"
+          (deleteTask)="confirmDeleteTask($event)"
+        ></app-task-item>
+        } }
+    </div>
+  }
+
+  <!-- Categories View -->
+  @if (view === 'categories') {
+    <div class="categories-container">
+      @if (categories.length === 0) {
+        <app-empty-state
+          icon="folder-outline"
+          title="No hay categorías"
+          subtitle="¡Crea una para organizar tus tareas!"
+        ></app-empty-state>
+        } @else { @for (cat of categories; track cat.id) {
+        <app-category-item
+          [category]="cat"
+          [taskCount]="getTaskCountByCategory(cat.name)"
+          (editCategory)="startEditCategory($event)"
+          (deleteCategory)="confirmDeleteCategory($event)"
+        ></app-category-item>
+      } }
+    </div>
+  }
+
+  <!-- Footer -->
+  @if (showCreateTaskButton) {
+    <ion-footer class="ion-no-border footer-container">
+      <div class="footer-button-container">
+        @if (view === 'tasks') {
+          <button class="add-button" (click)="openTaskModal()">
+            <ion-icon name="add-outline"></ion-icon>
+            Nueva Tarea
+          </button>
+        } @else {
+          <button class="add-button" (click)="openCategoryModal()">
+            <ion-icon name="add-outline"></ion-icon>
+            Nueva Categoría
+          </button>
+        }
+      </div>
+    </ion-footer>
+  }
+
+  <!-- Task Modal -->
+  <app-task-modal
+    [isOpen]="showTaskModal"
+    [categories]="categories"
+    [editingTask]="editingTask"
+    [newTask]="newTask"
+    (modalClose)="closeTaskModal()"
+    (taskSave)="addTask()"
+    (taskChange)="updateNewTask($event)"
+  ></app-task-modal>
+
+  <!-- Category Modal -->
+  <app-category-modal
+    [isOpen]="showCategoryModal"
+    [editingCategory]="editingCategory"
+    [newCategory]="newCategory"
+    [colorOptions]="colorOptions"
+    (modalClose)="closeCategoryModal()"
+    (categorySave)="addCategory()"
+    (categoryChange)="updateNewCategory($event)"
+    (colorSelect)="setNewCategoryColor($event)"
+  ></app-category-modal>
+</ion-content>

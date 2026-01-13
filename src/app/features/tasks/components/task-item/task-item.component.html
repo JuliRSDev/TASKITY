@@ -1,0 +1,39 @@
+<div
+  class="task-item"
+  [class.completed]="task.completed"
+  [style.borderLeftColor]="categoryColor"
+>
+  <div class="task-content">
+    <button
+      class="task-checkbox"
+      [class.checked]="task.completed"
+      (click)="onToggle()"
+    >
+      @if (task.completed) {
+      <ion-icon name="checkmark-outline"></ion-icon>
+      }
+    </button>
+    <div class="task-details">
+      <p class="task-title" [class.completed]="task.completed">
+        {{ task.title }}
+      </p>
+      <span
+        class="task-category"
+        [style.backgroundColor]="categoryColor"
+      >
+        {{ task.category }}
+      </span>
+    </div>
+    <div class="task-actions">
+      <button class="action-button edit" (click)="onEdit()">
+        <ion-icon name="create-outline"></ion-icon>
+      </button>
+      <button
+        class="action-button delete"
+        (click)="onDelete()"
+      >
+        <ion-icon name="trash-outline"></ion-icon>
+      </button>
+    </div>
+  </div>
+</div>

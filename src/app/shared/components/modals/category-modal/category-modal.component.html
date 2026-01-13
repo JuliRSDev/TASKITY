@@ -1,0 +1,42 @@
+<ion-modal [isOpen]="isOpen">
+  <ng-template>
+    <div class="modal-wrapper">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          {{ editingCategory ? "Editar Categoría" : "Nueva Categoría" }}
+        </h3>
+        <button class="modal-close" (click)="onClose()">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+      <div class="modal-content">
+        <div class="form-group">
+          <label class="form-label">Nombre de la categoría</label>
+          <input
+            type="text"
+            class="form-input"
+            [value]="newCategory.name"
+            (input)="onCategoryNameChange($any($event.target).value)"
+            placeholder="Ej: Estudios"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Color</label>
+          <div class="color-options">
+            @for (color of colorOptions; track color) {
+            <button
+              class="color-option"
+              [class.selected]="newCategory.color === color"
+              [style.backgroundColor]="color"
+              (click)="onColorSelect(color)"
+            ></button>
+            }
+          </div>
+        </div>
+        <button class="modal-button" (click)="onSave()">
+          {{ editingCategory ? "Actualizar" : "Crear Categoría" }}
+        </button>
+      </div>
+    </div>
+  </ng-template>
+</ion-modal>

@@ -1,0 +1,39 @@
+.filters-container {
+  padding: 0.75rem;
+  background-color: white;
+  overflow-x: auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.filters-scroll {
+  display: flex;
+  gap: 0.5rem;
+  min-width: min-content;
+  padding: 0.25rem 0;
+}
+
+.filter-pill {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: none;
+  transition: all 0.2s ease;
+  
+  &:focus {
+    outline: none;
+  }
+  
+  &:hover {
+    background-color: #e5e7eb;
+  }
+  
+  &.active {
+    background-color: #4f46e5;
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
